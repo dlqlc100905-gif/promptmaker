@@ -1,0 +1,125 @@
+<!-- index.html 전체 코드 -->
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>아이디어 → 웹사이트 코드 프롬프트 만들기</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header">
+    <h1>💡 아이디어 → 코드 프롬프트 메이커</h1>
+    <p>아이디어만 적으면, AI가 웹사이트 코드를 만들어주는 "마법의 주문"이 완성돼요!</p>
+  </header>
+
+  <main class="wrap">
+    <ol class="steps" id="steps">
+      <li class="on" data-s="1"><span>1</span>아이디어</li>
+      <li data-s="2"><span>2</span>키우기</li>
+      <li data-s="3"><span>3</span>완성!</li>
+    </ol>
+
+    <!-- 1단계 -->
+    <section class="card" id="step1">
+      <h2>어떤 웹사이트를 만들고 싶나요?</h2>
+      <p class="sub">한 줄이면 충분해요. 어렵게 생각하지 마세요!</p>
+      <textarea id="idea" rows="3" placeholder="예: 오늘 기분을 고르면 응원 문장을 보여주는 사이트"></textarea>
+
+      <p class="label">생각이 안 나나요? 눌러서 시작해 보세요 👇</p>
+      <div class="chips" id="exampleChips">
+        <button type="button" class="chip" data-ex="오늘 기분을 고르면 응원 문장을 보여주는 사이트">😊 기분 응원 사이트</button>
+        <button type="button" class="chip" data-ex="우리 반 친구들과 함께 푸는 퀴즈 게임">🎮 퀴즈 게임</button>
+        <button type="button" class="chip" data-ex="할 일을 적고 완료하면 칭찬해주는 할 일 목록">✅ 할 일 목록</button>
+        <button type="button" class="chip" data-ex="나를 소개하는 포트폴리오 페이지">🙋 나 소개 페이지</button>
+      </div>
+
+      <p class="warn" id="warn1" hidden>아이디어를 한 줄만 적어주세요!</p>
+      <div class="nav">
+        <span></span>
+        <button type="button" class="btn primary" id="to2">다음 →</button>
+      </div>
+    </section>
+
+    <!-- 2단계 -->
+    <section class="card" id="step2" hidden>
+      <h2>아이디어를 더 키워볼까요? 🌱</h2>
+      <p class="sub">고르기만 하면 돼요. 마음에 안 들면 건너뛰어도 괜찮아요.</p>
+
+      <div class="q">
+        <p class="label">① 누가 사용하나요?</p>
+        <div class="chips chip-group" data-group="who" data-mode="single">
+          <button type="button" class="chip" data-value="친구들">👫 친구들</button>
+          <button type="button" class="chip" data-value="가족">🏠 가족</button>
+          <button type="button" class="chip" data-value="선생님과 반 친구들">🏫 우리 반</button>
+          <button type="button" class="chip" data-value="누구나">🌍 누구나</button>
+        </div>
+      </div>
+
+      <div class="q">
+        <p class="label">② 어떤 분위기가 좋아요?</p>
+        <div class="chips chip-group" data-group="mood" data-mode="single">
+          <button type="button" class="chip" data-value="귀엽고 알록달록한">🌈 귀여운</button>
+          <button type="button" class="chip" data-value="깔끔하고 단순한">🤍 깔끔한</button>
+          <button type="button" class="chip" data-value="신나고 활기찬">🔥 신나는</button>
+          <button type="button" class="chip" data-value="차분하고 편안한">🍃 차분한</button>
+        </div>
+      </div>
+
+      <div class="q">
+        <p class="label">③ 이런 기능도 넣어볼까요? <small>(여러 개 선택 가능)</small></p>
+        <div class="chips chip-group" id="featureChips" data-group="features" data-mode="multi"></div>
+      </div>
+
+      <div class="q">
+        <p class="label">④ AI가 어떻게 설명해주면 좋을까요?</p>
+        <div class="chips chip-group" data-group="level" data-mode="single">
+          <button type="button" class="chip" data-value="코딩을 처음 해보는 초등학생도 이해할 수 있게 아주 쉽게">🐣 아주 쉽게</button>
+          <button type="button" class="chip" data-value="기본 문법을 아는 학생이 이해할 수 있게 적당히">🐥 적당히</button>
+        </div>
+      </div>
+
+      <div class="q">
+        <p class="label">⑤ 더 하고 싶은 말이 있나요? <small>(선택)</small></p>
+        <textarea id="extra" rows="2" placeholder="예: 파란색을 좋아해요, 고양이 그림을 넣고 싶어요"></textarea>
+      </div>
+
+      <div class="nav">
+        <button type="button" class="btn" id="back1">← 이전</button>
+        <button type="button" class="btn primary" id="to3">프롬프트 만들기 ✨</button>
+      </div>
+    </section>
+
+    <!-- 3단계 -->
+    <section class="card" id="step3" hidden>
+      <h2>프롬프트가 완성됐어요! 🎉</h2>
+      <p class="sub">아래 글을 복사해서 ChatGPT, Claude, Gemini 같은 AI에 붙여넣으세요.<br>내용은 마음대로 고칠 수 있어요.</p>
+
+      <textarea id="promptText" class="result" spellcheck="false"></textarea>
+
+      <div class="btns">
+        <button type="button" class="btn primary" id="copyBtn">📋 전체 복사</button>
+        <button type="button" class="btn" id="downBtn">⬇ TXT 저장</button>
+        <button type="button" class="btn" id="regenBtn">🔄 다시 만들기</button>
+      </div>
+
+      <div class="tip">
+        <b>💡 이렇게 해보세요</b>
+        <ol>
+          <li>복사한 프롬프트를 AI에 붙여넣고 보내요.</li>
+          <li>AI가 알려준 HTML, CSS, JS 코드를 각각 파일로 저장해요. (index.html, style.css, script.js)</li>
+          <li>index.html을 더블클릭하면 내 웹사이트가 열려요!</li>
+        </ol>
+      </div>
+
+      <div class="nav">
+        <button type="button" class="btn" id="back2">← 이전</button>
+        <button type="button" class="btn danger" id="resetBtn">처음부터 다시</button>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast"></div>
+  <script src="script.js"></script>
+</body>
+</html>
